@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://c1htvvf650lkj"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ofaoi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7htlb"]
+size = Vector2(0.70699304, 0.27307507)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_s1ch5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bk5y0"]
+size = Vector2(115.625, 123.33569)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sfw6a"]
+size = Vector2(0.7197001, 1.05)
+
+[node name="Room -1_1" type="Node2D" unique_id=1138643000]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=908110073]
+position = Vector2(766, 977.00006)
+scale = Vector2(2492.245, -274.64932)
+physics_material_override = SubResource("PhysicsMaterial_ofaoi")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1802175895]
+position = Vector2(0.032099545, 0.36592197)
+shape = SubResource("RectangleShape2D_7htlb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1443347857]
+texture = SubResource("CanvasTexture_s1ch5")
+
+[node name="Through Platform" type="StaticBody2D" parent="." unique_id=1362286236]
+position = Vector2(1340, 634)
+scale = Vector2(200, 86.147)
+collision_layer = 3
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_ofaoi")
+metadata/_edit_group_ = true
+
+[node name="Top" type="CollisionShape2D" parent="Through Platform" unique_id=1137153712]
+position = Vector2(-0.012499809, -0.005804062)
+scale = Vector2(0.008, 0.008)
+shape = SubResource("RectangleShape2D_bk5y0")
+one_way_collision = true
+one_way_collision_margin = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Through Platform" unique_id=381385349]
+texture = SubResource("CanvasTexture_s1ch5")
+
+[node name="Solid Platform" type="StaticBody2D" parent="." unique_id=1810796525]
+position = Vector2(550, 626)
+collision_layer = 3
+collision_mask = 3
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Solid Platform" unique_id=1989486783]
+position = Vector2(0, -7.870081e-06)
+rotation = 1.5707964
+scale = Vector2(86.147, 200)
+shape = SubResource("RectangleShape2D_sfw6a")
+one_way_collision_margin = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Solid Platform" unique_id=472889977]
+scale = Vector2(209.50002, 61.500004)
+texture = SubResource("CanvasTexture_s1ch5")

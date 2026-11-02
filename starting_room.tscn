@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dwvq7qomj5sv1"]
+
+[ext_resource type="Script" uid="uid://cs3cwd58tavu0" path="res://r.gd" id="1_gybe8"]
+[ext_resource type="Script" uid="uid://cw8ec71litueg" path="res://l.gd" id="2_10ia8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ofaoi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ofaoi"]
+size = Vector2(1.039998, 0.9083709)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_s1ch5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7htlb"]
+size = Vector2(102, 1049)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sfw6a"]
+size = Vector2(104, 1123)
+
+[node name="Starting Room" type="Node2D" unique_id=1138643000]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=908110073]
+position = Vector2(711, 977.00006)
+scale = Vector2(2492.245, -274.64932)
+physics_material_override = SubResource("PhysicsMaterial_ofaoi")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1802175895]
+position = Vector2(0.02780047, 0.04463291)
+shape = SubResource("RectangleShape2D_ofaoi")
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1443347857]
+texture = SubResource("CanvasTexture_s1ch5")
+
+[node name="R" type="Area2D" parent="." unique_id=1975378096 groups=["loading"]]
+position = Vector2(1653, 572)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_gybe8")
+metadata/_edit_group_ = true
+
+[node name="CollisionShapeRight" type="CollisionShape2D" parent="R" unique_id=2067574038]
+position = Vector2(41, -81.5)
+shape = SubResource("RectangleShape2D_7htlb")
+
+[node name="L" type="Area2D" parent="." unique_id=1488720438 groups=["loading"]]
+position = Vector2(24, 495)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("2_10ia8")
+metadata/_edit_group_ = true
+
+[node name="CollisionShapeLeft" type="CollisionShape2D" parent="L" unique_id=1344848062]
+position = Vector2(-15, -13.5)
+shape = SubResource("RectangleShape2D_sfw6a")
+
+[connection signal="body_entered" from="R" to="R" method="_on_body_entered"]
+[connection signal="body_entered" from="L" to="L" method="_on_body_entered"]
