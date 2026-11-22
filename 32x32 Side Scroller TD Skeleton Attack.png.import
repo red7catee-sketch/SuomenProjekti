@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d4b2e5dng1ap7"
-path="res://.godot/imported/32x32 Side Scroller TD Skeleton Attack.png-dc47b4134ee7c61aaa48463eae5dcaa6.ctex"
+uid="uid://b8d6ygql2svmn"
+path="res://.godot/imported/32x32 Side Scroller TD Skeleton Attack.png-82a982ed83a2797b7b46d77f846e5e59.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Skeleton/32x32 Side Scroller TD Skeleton Attack.png"
-dest_files=["res://.godot/imported/32x32 Side Scroller TD Skeleton Attack.png-dc47b4134ee7c61aaa48463eae5dcaa6.ctex"]
+source_file="res://Assets/Skeleton2/32x32 Side Scroller TD Skeleton Attack.png"
+dest_files=["res://.godot/imported/32x32 Side Scroller TD Skeleton Attack.png-82a982ed83a2797b7b46d77f846e5e59.ctex"]
 
 [params]
 

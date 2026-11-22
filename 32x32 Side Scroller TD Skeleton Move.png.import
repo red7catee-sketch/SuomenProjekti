@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cu521j4ouo81s"
-path="res://.godot/imported/32x32 Side Scroller TD Skeleton Move.png-7bd9460bdbbd1212967d8ba350e0be3a.ctex"
+uid="uid://bjfmy7yvx0qev"
+path="res://.godot/imported/32x32 Side Scroller TD Skeleton Move.png-73b41d61d7f6faea57b4c99e0e37805b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Skeleton/32x32 Side Scroller TD Skeleton Move.png"
-dest_files=["res://.godot/imported/32x32 Side Scroller TD Skeleton Move.png-7bd9460bdbbd1212967d8ba350e0be3a.ctex"]
+source_file="res://Assets/Skeleton2/32x32 Side Scroller TD Skeleton Move.png"
+dest_files=["res://.godot/imported/32x32 Side Scroller TD Skeleton Move.png-73b41d61d7f6faea57b4c99e0e37805b.ctex"]
 
 [params]
 
