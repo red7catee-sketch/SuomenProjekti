@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://c1htvvf650lkj"]
 
+[ext_resource type="PackedScene" uid="uid://b0hvggvvd2nxv" path="res://jumping_slime.tscn" id="1_bk5y0"]
+[ext_resource type="PackedScene" uid="uid://cmdybnfwplwvq" path="res://player_spawn_point.tscn" id="2_5qqbf"]
+[ext_resource type="Script" uid="uid://rsvr1qjqrjo5" path="res://right1_1.gd" id="3_rl8he"]
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ofaoi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7htlb"]
@@ -13,6 +17,9 @@ size = Vector2(115.625, 123.33569)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sfw6a"]
 size = Vector2(0.7197001, 1.05)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rl8he"]
+size = Vector2(102, 1049)
+
 [node name="Room -1_1" type="Node2D" unique_id=1138643000]
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=908110073]
@@ -20,6 +27,7 @@ position = Vector2(766, 977.00006)
 scale = Vector2(2492.245, -274.64932)
 physics_material_override = SubResource("PhysicsMaterial_ofaoi")
 metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1802175895]
 position = Vector2(0.032099545, 0.36592197)
@@ -28,7 +36,7 @@ shape = SubResource("RectangleShape2D_7htlb")
 [node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1443347857]
 texture = SubResource("CanvasTexture_s1ch5")
 
-[node name="Through Platform" type="StaticBody2D" parent="." unique_id=1362286236]
+[node name="Through Platform" type="StaticBody2D" parent="." unique_id=1362286236 groups=["platform"]]
 position = Vector2(1340, 634)
 scale = Vector2(200, 86.147)
 collision_layer = 3
@@ -46,7 +54,7 @@ one_way_collision_margin = 0.0
 [node name="Sprite2D" type="Sprite2D" parent="Through Platform" unique_id=381385349]
 texture = SubResource("CanvasTexture_s1ch5")
 
-[node name="Solid Platform" type="StaticBody2D" parent="." unique_id=1810796525]
+[node name="Solid Platform" type="StaticBody2D" parent="." unique_id=1810796525 groups=["platform"]]
 position = Vector2(550, 626)
 collision_layer = 3
 collision_mask = 3
@@ -62,3 +70,36 @@ one_way_collision_margin = 0.0
 [node name="Sprite2D" type="Sprite2D" parent="Solid Platform" unique_id=472889977]
 scale = Vector2(209.50002, 61.500004)
 texture = SubResource("CanvasTexture_s1ch5")
+
+[node name="Solid Platform2" type="StaticBody2D" parent="." unique_id=1010677266 groups=["platform"]]
+position = Vector2(690, 395)
+collision_layer = 3
+collision_mask = 3
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Solid Platform2" unique_id=643034063]
+position = Vector2(0, -7.870081e-06)
+rotation = 1.5707964
+scale = Vector2(86.147, 200)
+shape = SubResource("RectangleShape2D_sfw6a")
+one_way_collision_margin = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Solid Platform2" unique_id=1409154379]
+scale = Vector2(209.50002, 61.500004)
+texture = SubResource("CanvasTexture_s1ch5")
+
+[node name="Jumping Slime" parent="." unique_id=2025029588 instance=ExtResource("1_bk5y0")]
+position = Vector2(1099, 736)
+
+[node name="player_spawn_point" parent="." unique_id=874319748 instance=ExtResource("2_5qqbf")]
+position = Vector2(218, 720)
+
+[node name="right1_1" type="Area2D" parent="." unique_id=906769953]
+position = Vector2(1653, 502)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_rl8he")
+metadata/_edit_group_ = true
+
+[node name="CollisionShapeRight" type="CollisionShape2D" parent="right1_1" unique_id=1195961493]
+shape = SubResource("RectangleShape2D_rl8he")

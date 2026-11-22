@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ckkrdtlmrsog2"]
+
+[ext_resource type="Script" uid="uid://b45bq7y26gv4u" path="res://loading.gd" id="1_gov4d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pg7vo"]
+size = Vector2(102, 1049)
+
+[node name="loading" type="Area2D" unique_id=863455414]
+script = ExtResource("1_gov4d")
+
+[node name="CollisionShapeRight" type="CollisionShape2D" parent="." unique_id=1585771535]
+position = Vector2(1694, 490.5)
+shape = SubResource("RectangleShape2D_pg7vo")

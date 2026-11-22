@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cmdybnfwplwvq"]
+
+[ext_resource type="Script" uid="uid://b30fc0fgl6awk" path="res://player_spawn_point.gd" id="1_g0v5u"]
+[ext_resource type="PackedScene" uid="uid://w0w5kb4cgrs5" path="res://player.tscn" id="2_usljg"]
+
+[node name="player_spawn_point" type="Node2D" unique_id=874319748]
+script = ExtResource("1_g0v5u")
+playerCharacter = ExtResource("2_usljg")

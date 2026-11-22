@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cgoeey2e0spmb"]
+
+[ext_resource type="PackedScene" uid="uid://cmdybnfwplwvq" path="res://player_spawn_point.tscn" id="1_kuu48"]
+[ext_resource type="Script" uid="uid://rxr2ya0l25xj" path="res://boss1_frog.gd" id="2_ck2v1"]
+[ext_resource type="Texture2D" uid="uid://cl2nfayo536ox" path="res://icon.svg" id="3_wmlh5"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oocww"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlwm5"]
+size = Vector2(1.039998, 0.9083709)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_5kgce"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2hs0m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7htlb"]
+size = Vector2(129, 129)
+
+[node name="boss_room1" type="Node2D" unique_id=2142132248]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=883260963]
+position = Vector2(711, 977.00006)
+scale = Vector2(2492.245, -274.64932)
+physics_material_override = SubResource("PhysicsMaterial_oocww")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=414449833]
+position = Vector2(0.02780047, 0.04463291)
+shape = SubResource("RectangleShape2D_jlwm5")
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=293711749]
+texture = SubResource("CanvasTexture_5kgce")
+
+[node name="player_spawn_point" parent="." unique_id=874319748 instance=ExtResource("1_kuu48")]
+position = Vector2(245, 710)
+
+[node name="boss1 - Frog" type="RigidBody2D" parent="." unique_id=839480612 groups=["enemy"]]
+position = Vector2(1126, 672)
+physics_material_override = SubResource("PhysicsMaterial_2hs0m")
+lock_rotation = true
+script = ExtResource("2_ck2v1")
+health = 100
+damage = 25
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boss1 - Frog" unique_id=2054724615]
+position = Vector2(-0.5, -0.5)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_7htlb")
+
+[node name="Sprite2D" type="Sprite2D" parent="boss1 - Frog" unique_id=1282999563]
+scale = Vector2(2, 2)
+texture = ExtResource("3_wmlh5")

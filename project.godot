@@ -11,14 +11,13 @@ config_version=5
 [application]
 
 config/name="elhoov-Mistä"
-run/main_scene="uid://dwvq7qomj5sv1"
+run/main_scene="uid://bitva7cw1gtt4"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
-Player="*uid://w0w5kb4cgrs5"
-StartScreen="*uid://bitva7cw1gtt4"
+GameState="*uid://ce1bxajl3oacb"
 
 [display]
 
@@ -26,6 +25,10 @@ window/size/viewport_width=1700
 window/size/viewport_height=1000
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[global_group]
+
+enemy=""
 
 [input]
 
@@ -56,4 +59,6 @@ down={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+2d/canvas_textures/default_texture_filter=1

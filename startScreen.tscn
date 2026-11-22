@@ -1,9 +1,79 @@
 [gd_scene format=3 uid="uid://bitva7cw1gtt4"]
 
+[ext_resource type="Script" uid="uid://qyxpyoki1ofi" path="res://start_screen.gd" id="1_gxmh3"]
+[ext_resource type="Script" uid="uid://c7csqo3oi0dho" path="res://start_button.gd" id="1_w8rx1"]
+[ext_resource type="Script" uid="uid://ybsln6kgarto" path="res://english.gd" id="2_gxmh3"]
+[ext_resource type="Script" uid="uid://bmqjbe3620gon" path="res://suomi.gd" id="3_8g407"]
+
 [node name="StartScreen" type="Control" unique_id=794067066]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_gxmh3")
+
+[node name="StartButton" type="Button" parent="." unique_id=310889339]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -166.0
+offset_top = 248.5
+offset_right = 166.0
+offset_bottom = 351.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Start"
+script = ExtResource("1_w8rx1")
+
+[node name="English" type="Button" parent="." unique_id=138126118]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -185.0
+offset_top = 50.0
+offset_bottom = 130.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 40
+text = "English"
+script = ExtResource("2_gxmh3")
+
+[node name="suomi" type="Button" parent="." unique_id=587381667]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -185.0
+offset_top = 150.0
+offset_bottom = 230.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 40
+text = "suomi"
+script = ExtResource("3_8g407")
+
+[node name="Title" type="Label" parent="." unique_id=1532512474]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -289.0
+offset_top = -101.0
+offset_right = 289.0
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 190
+text = "Title"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]
+[connection signal="pressed" from="English" to="English" method="_on_pressed"]
+[connection signal="pressed" from="suomi" to="suomi" method="_on_pressed"]

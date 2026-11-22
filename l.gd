@@ -1,6 +1,5 @@
-extends Node2D
+extends loading
 
 
-func hello():
+func change():
 	get_tree().change_scene_to_file("res://room__1_1.tscn")
-		

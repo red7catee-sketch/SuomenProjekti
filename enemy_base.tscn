@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cbllqccqikc0o"]
+
+[ext_resource type="Script" uid="uid://bd15kwssnudri" path="res://enemy_base.gd" id="1_8nqel"]
+
+[node name="Enemy_base" type="RigidBody2D" unique_id=802059386 groups=["enemy"]]
+script = ExtResource("1_8nqel")
+metadata/_edit_group_ = true
