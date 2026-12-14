@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://by30uhqc01x2m"]
+
+[ext_resource type="Script" uid="uid://b68spofvla8fx" path="res://restart.gd" id="1_my301"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7htlb"]
+font_size = 80
+
+[node name="EndScreen" type="Control" unique_id=26123656]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Restart" type="Button" parent="." unique_id=2096543281]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = 124.0
+offset_right = 123.5
+offset_bottom = 221.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Restart"
+script = ExtResource("1_my301")
+
+[node name="Thanks" type="Label" parent="." unique_id=496888781]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -366.5
+offset_top = -103.5
+offset_right = 366.5
+offset_bottom = 103.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Thanks for playing!"
+label_settings = SubResource("LabelSettings_7htlb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Restart" to="Restart" method="_on_pressed"]

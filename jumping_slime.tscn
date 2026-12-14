@@ -1,42 +1,99 @@
 [gd_scene format=3 uid="uid://b0hvggvvd2nxv"]
 
 [ext_resource type="Script" uid="uid://dpvhyslv68jy6" path="res://jumping_slime.gd" id="1_a5m6c"]
-[ext_resource type="Texture2D" uid="uid://cl2nfayo536ox" path="res://icon.svg" id="1_oi2mo"]
+[ext_resource type="Texture2D" uid="uid://bj3sbwirkgld3" path="res://Assets/Old enemies.png" id="2_a5m6c"]
 [ext_resource type="Script" uid="uid://dbhna6lmm2pw4" path="res://enemy_raycast_down.gd" id="3_w1eao"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jt062"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_htija"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1eao"]
+atlas = ExtResource("2_a5m6c")
+region = Rect2(16, 0, 16, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jt062"]
+atlas = ExtResource("2_a5m6c")
+region = Rect2(32, 0, 16, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84o5p"]
+atlas = ExtResource("2_a5m6c")
+region = Rect2(48, 0, 16, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6a376"]
+atlas = ExtResource("2_a5m6c")
+region = Rect2(64, 0, 16, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6wid"]
+atlas = ExtResource("2_a5m6c")
+region = Rect2(80, 0, 16, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmdn3"]
+atlas = ExtResource("2_a5m6c")
+region = Rect2(96, 0, 16, 33)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7htlb"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_oi2mo")
+"texture": SubResource("AtlasTexture_w1eao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jt062")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84o5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6a376")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6wid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmdn3")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"Jump",
 "speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s1ch5"]
-size = Vector2(129, 131)
+size = Vector2(119.999985, 91.24999)
 
 [node name="Jumping Slime" type="RigidBody2D" unique_id=2025029588 groups=["enemy"]]
+collision_layer = 9
+collision_mask = 9
 mass = 0.086
 physics_material_override = SubResource("PhysicsMaterial_jt062")
 lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 5
 script = ExtResource("1_a5m6c")
-damage = 2
+health = 15
+damage = 5
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1163829353]
-scale = Vector2(0.8, 0.8)
+material = SubResource("CanvasItemMaterial_htija")
+position = Vector2(-0.099994004, -48.199997)
+scale = Vector2(6.5125, 6.169697)
 sprite_frames = SubResource("SpriteFrames_7htlb")
+animation = &"Jump"
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=475776951]
-position = Vector2(-0.5, 0.5)
+position = Vector2(0, 12.499999)
 scale = Vector2(0.8, 0.8)
 shape = SubResource("RectangleShape2D_s1ch5")
+metadata/_edit_lock_ = true
 
 [node name="enemyRaycastDown" type="RayCast2D" parent="." unique_id=798223117]
-target_position = Vector2(0, 59)
+target_position = Vector2(0, 61)
 script = ExtResource("3_w1eao")
+metadata/_edit_lock_ = true
+
+[node name="LayersTimer" type="Timer" parent="." unique_id=212869137]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="LayersTimer" to="." method="_reset_layer_timeout"]

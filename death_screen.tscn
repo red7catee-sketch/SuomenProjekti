@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://0o5mph8muljq"]
 
 [ext_resource type="Script" uid="uid://dirflslj0wcx5" path="res://death_screen.gd" id="1_if853"]
+[ext_resource type="Script" uid="uid://c8yn8pit2xne4" path="res://try_again.gd" id="2_ex68u"]
+[ext_resource type="Script" uid="uid://xoj1hjpmahvq" path="res://start_over.gd" id="3_6bi5g"]
 
 [node name="Death Screen" type="Control" unique_id=27701925]
 layout_mode = 3
@@ -28,7 +30,7 @@ theme_override_font_sizes/font_size = 100
 text = "You died"
 horizontal_alignment = 1
 
-[node name="Try Again" type="Button" parent="." unique_id=1296699791]
+[node name="Try Again Checkpoint" type="Button" parent="." unique_id=1296699791]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -41,4 +43,17 @@ offset_right = 133.0
 offset_bottom = 194.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Try again"
+text = "Try again from checkpoint"
+script = ExtResource("2_ex68u")
+
+[node name="StartOver" type="Button" parent="." unique_id=1739860794]
+layout_mode = 0
+offset_left = 717.0
+offset_top = 730.0
+offset_right = 982.0
+offset_bottom = 793.0
+text = "Start over"
+script = ExtResource("3_6bi5g")
+
+[connection signal="pressed" from="Try Again Checkpoint" to="Try Again Checkpoint" method="_on_pressed"]
+[connection signal="pressed" from="StartOver" to="StartOver" method="_on_pressed"]

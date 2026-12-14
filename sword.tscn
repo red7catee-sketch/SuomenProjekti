@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://c461ybn03y2qe"]
+
+[ext_resource type="Script" uid="uid://dkwshx3enkvym" path="res://sword.gd" id="1_e4ynd"]
+[ext_resource type="Texture2D" uid="uid://bvtt2y38f5akk" path="res://Assets/w_longsword.png" id="2_r76a6"]
+[ext_resource type="Script" uid="uid://8ygs2qfc2ykq" path="res://swordTimer.gd" id="3_r76a6"]
+[ext_resource type="AudioStream" uid="uid://cr54k205nhh1v" path="res://Assets/SoundEffects/freesound_community-sword-sound-2-36274.mp3" id="4_dwvek"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7htlb"]
+radius = 9.183842
+height = 82.05104
+
+[node name="Sword" type="Area2D" unique_id=271218224 groups=["weapon"]]
+collision_layer = 9
+collision_mask = 9
+script = ExtResource("1_e4ynd")
+metadata/_edit_group_ = true
+
+[node name="WLongsword" type="Sprite2D" parent="." unique_id=318408763]
+position = Vector2(20, -20)
+texture = ExtResource("2_r76a6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=318546325]
+position = Vector2(20, -20)
+rotation = 0.7749262
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_7htlb")
+
+[node name="Timer" type="Timer" parent="." unique_id=2017248979]
+wait_time = 0.1
+one_shot = true
+script = ExtResource("3_r76a6")
+
+[node name="SwordAudio" type="AudioStreamPlayer2D" parent="." unique_id=1664829257]
+stream = ExtResource("4_dwvek")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="finished" from="SwordAudio" to="." method="_on_sword_audio_finished"]

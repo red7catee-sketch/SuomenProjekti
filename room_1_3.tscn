@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://ggl2yp4eq3qx"]
+
+[ext_resource type="Script" uid="uid://l530x6ceglc4" path="res://right_1_3.gd" id="1_tmglw"]
+[ext_resource type="Texture2D" uid="uid://b1jsn6ry8rnc1" path="res://Assets/Walls/Stony Wall4.png" id="3_edtxj"]
+[ext_resource type="PackedScene" uid="uid://cmdybnfwplwvq" path="res://player_spawn_point.tscn" id="4_edtxj"]
+[ext_resource type="Script" uid="uid://bq8o8aw4m4etv" path="res://dragon_spawner.gd" id="5_edtxj"]
+[ext_resource type="PackedScene" uid="uid://jnelakfhd3hh" path="res://dragon.tscn" id="6_83gop"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_83gop"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kryhd"]
+size = Vector2(0.70699304, 0.27307507)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_jd5kq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pij7y"]
+size = Vector2(102, 1049)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0vg3e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7htlb"]
+font_size = 30
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jd5kq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0vg3e"]
+size = Vector2(1.039998, 0.9083709)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_pqrqr"]
+
+[node name="room_1_3" type="Node2D" unique_id=884205532]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=720302172 groups=["ice"]]
+position = Vector2(766, 977.00006)
+scale = Vector2(2492.245, -274.64932)
+physics_material_override = SubResource("PhysicsMaterial_83gop")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=603455185]
+position = Vector2(0.032099545, 0.36592197)
+shape = SubResource("RectangleShape2D_kryhd")
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1476735648]
+texture = SubResource("CanvasTexture_jd5kq")
+
+[node name="right1_3" type="Area2D" parent="." unique_id=461419956]
+position = Vector2(1653, 502)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_tmglw")
+metadata/_edit_group_ = true
+
+[node name="CollisionShapeRight" type="CollisionShape2D" parent="right1_3" unique_id=1379182338]
+shape = SubResource("RectangleShape2D_pij7y")
+
+[node name="StonyWall1" type="Sprite2D" parent="." unique_id=1973382753]
+show_behind_parent = true
+z_index = -100
+material = SubResource("ShaderMaterial_0vg3e")
+position = Vector2(113.99997, 742)
+scale = Vector2(1.0234375, 0.6894531)
+texture = ExtResource("3_edtxj")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="StonyWall2" type="Sprite2D" parent="StonyWall1" unique_id=1552859547]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_0vg3e")
+position = Vector2(3.908432, -449.63116)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("3_edtxj")
+
+[node name="StonyWall3" type="Sprite2D" parent="StonyWall1" unique_id=68136075]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_0vg3e")
+position = Vector2(3.9084072, -960.1814)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("3_edtxj")
+
+[node name="StonyWall4" type="Sprite2D" parent="StonyWall1" unique_id=275458486]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_0vg3e")
+position = Vector2(510.0459, 0)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("3_edtxj")
+
+[node name="StonyWall5" type="Sprite2D" parent="StonyWall1" unique_id=1573663914]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_0vg3e")
+position = Vector2(514.9313, -451.0824)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("3_edtxj")
+
+[node name="StonyWall6" type="Sprite2D" parent="StonyWall1" unique_id=1216387103]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_0vg3e")
+position = Vector2(514.9314, -958.73096)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("3_edtxj")
+
+[node name="StonyWall7" type="Sprite2D" parent="StonyWall1" unique_id=2098903172]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_0vg3e")
+position = Vector2(1020.0918, 0)
+scale = Vector2(1.0000002, 1.0000001)
+texture = ExtResource("3_edtxj")
+
+[node name="StonyWall8" type="Sprite2D" parent="StonyWall1" unique_id=1733344364]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_0vg3e")
+position = Vector2(1022.0458, -452.5326)
+scale = Vector2(1.0000004, 1.0000002)
+texture = ExtResource("3_edtxj")
+
+[node name="StonyWall9" type="Sprite2D" parent="StonyWall1" unique_id=1090253794]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_0vg3e")
+position = Vector2(1024.9774, -958.73096)
+scale = Vector2(1.0000004, 1.0000002)
+texture = ExtResource("3_edtxj")
+
+[node name="StonyWall10" type="Sprite2D" parent="StonyWall1" unique_id=969396335]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_0vg3e")
+position = Vector2(1532.0919, 0)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("3_edtxj")
+
+[node name="StonyWall11" type="Sprite2D" parent="StonyWall1" unique_id=688116198]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_0vg3e")
+position = Vector2(1534.046, -448.1814)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("3_edtxj")
+
+[node name="StonyWall12" type="Sprite2D" parent="StonyWall1" unique_id=15236377]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_0vg3e")
+position = Vector2(1536.9773, -958.73083)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("3_edtxj")
+
+[node name="player_spawn_point" parent="." unique_id=874319748 instance=ExtResource("4_edtxj")]
+position = Vector2(275, 747)
+
+[node name="dragonSpawner" type="Node2D" parent="." unique_id=1560318241]
+position = Vector2(1522, 780)
+script = ExtResource("5_edtxj")
+dragon = ExtResource("6_83gop")
+
+[node name="Timer" type="Timer" parent="dragonSpawner" unique_id=1370917712]
+autostart = true
+
+[node name="dragonSpawner2" type="Node2D" parent="." unique_id=1176752918]
+position = Vector2(1529, 384)
+script = ExtResource("5_edtxj")
+dragon = ExtResource("6_83gop")
+
+[node name="Timer" type="Timer" parent="dragonSpawner2" unique_id=995349430]
+autostart = true
+
+[node name="Label" type="Label" parent="." unique_id=358074733]
+offset_left = 1114.0
+offset_top = 54.0
+offset_right = 1498.0
+offset_bottom = 180.0
+text = "We're the wall of dragons!"
+label_settings = SubResource("LabelSettings_7htlb")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=85903691 groups=["lava"]]
+modulate = Color(0.88431424, 3.0563026e-06, 1.8289685e-06, 1)
+position = Vector2(-70, 530)
+rotation = 1.5715332
+scale = Vector2(2492.245, -274.64932)
+collision_layer = 9
+collision_mask = 9
+physics_material_override = SubResource("PhysicsMaterial_jd5kq")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=2046105282]
+position = Vector2(0.02780047, 0.04463291)
+shape = SubResource("RectangleShape2D_0vg3e")
+
+[node name="Sprite2D" type="Sprite2D" parent="RightWall" unique_id=1737726830]
+texture = SubResource("CanvasTexture_pqrqr")
+
+[connection signal="timeout" from="dragonSpawner/Timer" to="dragonSpawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="dragonSpawner2/Timer" to="dragonSpawner2" method="_on_timer_timeout"]

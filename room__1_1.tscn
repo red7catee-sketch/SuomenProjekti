@@ -1,8 +1,10 @@
-[gd_scene format=3 uid="uid://c1htvvf650lkj"]
+[gd_scene format=3 uid="uid://cn06xbe60lm6m"]
 
-[ext_resource type="PackedScene" uid="uid://b0hvggvvd2nxv" path="res://jumping_slime.tscn" id="1_bk5y0"]
-[ext_resource type="PackedScene" uid="uid://cmdybnfwplwvq" path="res://player_spawn_point.tscn" id="2_5qqbf"]
-[ext_resource type="Script" uid="uid://rsvr1qjqrjo5" path="res://right1_1.gd" id="3_rl8he"]
+[ext_resource type="PackedScene" uid="uid://b0hvggvvd2nxv" path="res://jumping_slime.tscn" id="1_iywuf"]
+[ext_resource type="PackedScene" uid="uid://cmdybnfwplwvq" path="res://player_spawn_point.tscn" id="2_cs5x7"]
+[ext_resource type="Script" uid="uid://rsvr1qjqrjo5" path="res://right1_1.gd" id="3_13o3b"]
+[ext_resource type="Script" uid="uid://cqvtwsxvq8aoq" path="res://left_1_1.gd" id="4_0b6rc"]
+[ext_resource type="Texture2D" uid="uid://b1jsn6ry8rnc1" path="res://Assets/Walls/Stony Wall4.png" id="5_7quim"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ofaoi"]
 
@@ -19,6 +21,11 @@ size = Vector2(0.7197001, 1.05)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rl8he"]
 size = Vector2(102, 1049)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tmt2l"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7htlb"]
+font_size = 30
 
 [node name="Room -1_1" type="Node2D" unique_id=1138643000]
 
@@ -88,18 +95,123 @@ one_way_collision_margin = 0.0
 scale = Vector2(209.50002, 61.500004)
 texture = SubResource("CanvasTexture_s1ch5")
 
-[node name="Jumping Slime" parent="." unique_id=2025029588 instance=ExtResource("1_bk5y0")]
+[node name="Jumping Slime" parent="." unique_id=2025029588 instance=ExtResource("1_iywuf")]
 position = Vector2(1099, 736)
 
-[node name="player_spawn_point" parent="." unique_id=874319748 instance=ExtResource("2_5qqbf")]
+[node name="player_spawn_point" parent="." unique_id=874319748 instance=ExtResource("2_cs5x7")]
 position = Vector2(218, 720)
 
 [node name="right1_1" type="Area2D" parent="." unique_id=906769953]
 position = Vector2(1653, 502)
 collision_layer = 2
 collision_mask = 2
-script = ExtResource("3_rl8he")
+script = ExtResource("3_13o3b")
 metadata/_edit_group_ = true
 
 [node name="CollisionShapeRight" type="CollisionShape2D" parent="right1_1" unique_id=1195961493]
 shape = SubResource("RectangleShape2D_rl8he")
+
+[node name="left1_1" type="Area2D" parent="." unique_id=1965967380]
+position = Vector2(0, 490)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("4_0b6rc")
+metadata/_edit_group_ = true
+
+[node name="CollisionShapeRight" type="CollisionShape2D" parent="left1_1" unique_id=235107603]
+shape = SubResource("RectangleShape2D_rl8he")
+
+[node name="StonyWall1" type="Sprite2D" parent="." unique_id=790715475]
+show_behind_parent = true
+z_index = -100
+material = SubResource("ShaderMaterial_tmt2l")
+position = Vector2(113.99997, 742)
+scale = Vector2(1.0234375, 0.6894531)
+texture = ExtResource("5_7quim")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="StonyWall2" type="Sprite2D" parent="StonyWall1" unique_id=1625697350]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_tmt2l")
+position = Vector2(3.908432, -449.63116)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("5_7quim")
+
+[node name="StonyWall3" type="Sprite2D" parent="StonyWall1" unique_id=812879696]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_tmt2l")
+position = Vector2(3.9084072, -960.1814)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("5_7quim")
+
+[node name="StonyWall4" type="Sprite2D" parent="StonyWall1" unique_id=817702100]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_tmt2l")
+position = Vector2(510.0459, 0)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("5_7quim")
+
+[node name="StonyWall5" type="Sprite2D" parent="StonyWall1" unique_id=1233784123]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_tmt2l")
+position = Vector2(514.9313, -451.0824)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("5_7quim")
+
+[node name="StonyWall6" type="Sprite2D" parent="StonyWall1" unique_id=860781597]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_tmt2l")
+position = Vector2(514.9314, -958.73096)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("5_7quim")
+
+[node name="StonyWall7" type="Sprite2D" parent="StonyWall1" unique_id=437556470]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_tmt2l")
+position = Vector2(1020.0918, 0)
+scale = Vector2(1.0000002, 1.0000001)
+texture = ExtResource("5_7quim")
+
+[node name="StonyWall8" type="Sprite2D" parent="StonyWall1" unique_id=366200163]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_tmt2l")
+position = Vector2(1022.0458, -452.5326)
+scale = Vector2(1.0000004, 1.0000002)
+texture = ExtResource("5_7quim")
+
+[node name="StonyWall9" type="Sprite2D" parent="StonyWall1" unique_id=2145883238]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_tmt2l")
+position = Vector2(1024.9774, -958.73096)
+scale = Vector2(1.0000004, 1.0000002)
+texture = ExtResource("5_7quim")
+
+[node name="StonyWall10" type="Sprite2D" parent="StonyWall1" unique_id=1672527957]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_tmt2l")
+position = Vector2(1532.0919, 0)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("5_7quim")
+
+[node name="StonyWall11" type="Sprite2D" parent="StonyWall1" unique_id=1810000373]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_tmt2l")
+position = Vector2(1534.046, -448.1814)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("5_7quim")
+
+[node name="StonyWall12" type="Sprite2D" parent="StonyWall1" unique_id=522173778]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_tmt2l")
+position = Vector2(1536.9773, -958.73083)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("5_7quim")
+
+[node name="Instructions2" type="Label" parent="." unique_id=2137733729]
+offset_left = 106.0
+offset_top = 285.0
+offset_right = 457.0
+offset_bottom = 327.0
+text = "S - go through platforms"
+label_settings = SubResource("LabelSettings_7htlb")

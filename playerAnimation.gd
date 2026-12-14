@@ -1,18 +1,42 @@
 extends AnimatedSprite2D
 
-@onready var rays = [get_parent().get_child(-1), get_parent().get_child(-2)]
+@onready var rays = [get_parent().get_child(4), get_parent().get_child(5)]
+
 
 func _process(delta):
-	#checking rays
+	if(GameState.playerHealth <= 0):
+		play("Death")
+		await animation_finished
+		GameState.dead = true
+	
+	##checking rays
 	var Player_on_ground = false
 	for cast in rays:
 		if(cast.on_ground == true):
 			Player_on_ground = true
-	if(Input.is_action_pressed("down") or Player_on_ground == false):
+			
+	if(get_parent().invincibilityBuffer == true):
+		play("Hit")
+		var once = false
+		if(once == false):
+			await animation_finished
+			once = true
+		once = false
+		
+	#if(Input.is_action_pressed("Heal") and get_parent().cooldown == false and GameState.playerHealth < 100):
+		#play("Heal")
+		#var once2 = false
+		#if(once2 == false):
+			#await animation_finished
+			#once2 = true
+		#once2 = false
+		
+		
+	if((Input.is_action_pressed("down") and get_parent().Player_hit_platform == true) or Player_on_ground == false):
 		play("Fall")
 		if(Input.is_action_pressed("left")):
 			flip_h = true
-		else:
+		elif(Input.is_action_pressed("right")):
 			flip_h = false
 	elif(Input.is_action_pressed("right")):
 		play("Run right")
@@ -21,6 +45,6 @@ func _process(delta):
 		play("Run right")
 		flip_h = true
 	elif(Input.is_action_pressed("up")):
-		play("Jump")
+		play("Fall")
 	else:
 		play("Idle")

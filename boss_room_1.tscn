@@ -1,8 +1,16 @@
 [gd_scene format=3 uid="uid://cgoeey2e0spmb"]
 
+[ext_resource type="Script" uid="uid://dtgdyttnci3ns" path="res://bossRoom1_right_wall.gd" id="1_gonin"]
 [ext_resource type="PackedScene" uid="uid://cmdybnfwplwvq" path="res://player_spawn_point.tscn" id="1_kuu48"]
 [ext_resource type="Script" uid="uid://rxr2ya0l25xj" path="res://boss1_frog.gd" id="2_ck2v1"]
-[ext_resource type="Texture2D" uid="uid://cl2nfayo536ox" path="res://icon.svg" id="3_wmlh5"]
+[ext_resource type="Texture2D" uid="uid://djiscwqx6bfhl" path="res://Assets/chibi-monsters-files/Sprites/frog.png" id="3_oocww"]
+[ext_resource type="Script" uid="uid://bgav7yig811m0" path="res://boss1_ray_cast_left.gd" id="4_5kgce"]
+[ext_resource type="AudioStream" uid="uid://cxcjg8pevcbpa" path="res://Assets/Sounds/funGroove2.mp3" id="4_ck2v1"]
+[ext_resource type="Script" uid="uid://xnrh3bgdtpiv" path="res://boss1_ray_cast_right.gd" id="5_gjh8l"]
+[ext_resource type="Shader" uid="uid://bdufensfu8w1p" path="res://room__1_1.gdshader" id="5_oocww"]
+[ext_resource type="Texture2D" uid="uid://cnsua8fbms177" path="res://Assets/Walls/Stony Wall3.png" id="6_jlwm5"]
+[ext_resource type="Script" uid="uid://bry3fd83kw7bp" path="res://bossRoom1_loading_left.gd" id="10_ayw61"]
+[ext_resource type="Script" uid="uid://cgdolucug68i4" path="res://bossRoom1_loading_right.gd" id="11_btutt"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oocww"]
 
@@ -14,13 +22,47 @@ size = Vector2(1.039998, 0.9083709)
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2hs0m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7htlb"]
-size = Vector2(129, 129)
+size = Vector2(161.5, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlwm5"]
+atlas = ExtResource("3_oocww")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kgce"]
+atlas = ExtResource("3_oocww")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjh8l"]
+atlas = ExtResource("3_oocww")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7htlb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlwm5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kgce")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjh8l")
+}],
+"loop": 1,
+"name": &"Jump",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5kgce"]
+shader = ExtResource("5_oocww")
 
 [node name="boss_room1" type="Node2D" unique_id=2142132248]
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=883260963]
 position = Vector2(711, 977.00006)
 scale = Vector2(2492.245, -274.64932)
+collision_layer = 9
+collision_mask = 9
 physics_material_override = SubResource("PhysicsMaterial_oocww")
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
@@ -32,23 +74,218 @@ shape = SubResource("RectangleShape2D_jlwm5")
 [node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=293711749]
 texture = SubResource("CanvasTexture_5kgce")
 
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=1918776003]
+position = Vector2(1797, 430.99997)
+rotation = 1.5715332
+scale = Vector2(2492.245, -274.64932)
+collision_layer = 9
+collision_mask = 9
+physics_material_override = SubResource("PhysicsMaterial_oocww")
+script = ExtResource("1_gonin")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=990145035]
+position = Vector2(0.02780047, 0.04463291)
+shape = SubResource("RectangleShape2D_jlwm5")
+
+[node name="Sprite2D" type="Sprite2D" parent="RightWall" unique_id=65821926]
+texture = SubResource("CanvasTexture_5kgce")
+
+[node name="Timer" type="Timer" parent="RightWall" unique_id=304795444]
+one_shot = true
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1259059021]
+position = Vector2(-83.793, 431)
+rotation = 1.5715332
+scale = Vector2(2492.245, -274.64932)
+collision_layer = 9
+collision_mask = 9
+physics_material_override = SubResource("PhysicsMaterial_oocww")
+script = ExtResource("1_gonin")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=171185037]
+position = Vector2(0.02780047, 0.04463291)
+shape = SubResource("RectangleShape2D_jlwm5")
+
+[node name="Sprite2D" type="Sprite2D" parent="LeftWall" unique_id=363455551]
+texture = SubResource("CanvasTexture_5kgce")
+
+[node name="Timer" type="Timer" parent="LeftWall" unique_id=1710935234]
+one_shot = true
+
 [node name="player_spawn_point" parent="." unique_id=874319748 instance=ExtResource("1_kuu48")]
 position = Vector2(245, 710)
 
 [node name="boss1 - Frog" type="RigidBody2D" parent="." unique_id=839480612 groups=["enemy"]]
 position = Vector2(1126, 672)
+collision_layer = 9
+collision_mask = 9
 physics_material_override = SubResource("PhysicsMaterial_2hs0m")
 lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 10
 script = ExtResource("2_ck2v1")
 health = 100
 damage = 25
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="boss1 - Frog" unique_id=2054724615]
-position = Vector2(-0.5, -0.5)
+position = Vector2(19.5, 8)
 scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_7htlb")
 
-[node name="Sprite2D" type="Sprite2D" parent="boss1 - Frog" unique_id=1282999563]
-scale = Vector2(2, 2)
-texture = ExtResource("3_wmlh5")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="boss1 - Frog" unique_id=1904278711]
+position = Vector2(10.000001, -38.249985)
+scale = Vector2(20.375, 20.968748)
+sprite_frames = SubResource("SpriteFrames_7htlb")
+animation = &"Jump"
+frame_progress = 0.25068524
+
+[node name="RayCastLeft" type="RayCast2D" parent="boss1 - Frog" unique_id=842474151]
+position = Vector2(0, 42.999996)
+scale = Vector2(0.63999754, 116.95999)
+target_position = Vector2(-3739.0767, -0.017099857)
+collision_mask = 257
+script = ExtResource("4_5kgce")
+
+[node name="RayCastRight" type="RayCast2D" parent="boss1 - Frog" unique_id=1089931429]
+position = Vector2(12.999998, 40.999996)
+scale = Vector2(0.63999754, 116.95999)
+target_position = Vector2(2903.136, -0.05984974)
+collision_mask = 257
+script = ExtResource("5_gjh8l")
+
+[node name="MovementTimer" type="Timer" parent="boss1 - Frog" unique_id=1228565980]
+wait_time = 2.0
+autostart = true
+
+[node name="LayerTimer" type="Timer" parent="boss1 - Frog" unique_id=55183959]
+
+[node name="boss1Music" type="AudioStreamPlayer2D" parent="." unique_id=183647629]
+stream = ExtResource("4_ck2v1")
+volume_db = 15.252
+autoplay = true
+parameters/looping = true
+
+[node name="StonyWall1" type="Sprite2D" parent="." unique_id=1781453188]
+show_behind_parent = true
+z_index = -100
+material = SubResource("ShaderMaterial_5kgce")
+position = Vector2(113.99997, 742)
+scale = Vector2(1.0234375, 0.6894531)
+texture = ExtResource("6_jlwm5")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="StonyWall2" type="Sprite2D" parent="StonyWall1" unique_id=1466806195]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_5kgce")
+position = Vector2(3.908432, -449.63116)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("6_jlwm5")
+
+[node name="StonyWall3" type="Sprite2D" parent="StonyWall1" unique_id=421547005]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_5kgce")
+position = Vector2(3.9084072, -960.1814)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("6_jlwm5")
+
+[node name="StonyWall4" type="Sprite2D" parent="StonyWall1" unique_id=1403457413]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_5kgce")
+position = Vector2(510.0459, 0)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("6_jlwm5")
+
+[node name="StonyWall5" type="Sprite2D" parent="StonyWall1" unique_id=161505570]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_5kgce")
+position = Vector2(514.9313, -451.0824)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("6_jlwm5")
+
+[node name="StonyWall6" type="Sprite2D" parent="StonyWall1" unique_id=1895208109]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_5kgce")
+position = Vector2(514.9314, -958.73096)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("6_jlwm5")
+
+[node name="StonyWall7" type="Sprite2D" parent="StonyWall1" unique_id=243403191]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_5kgce")
+position = Vector2(1020.0918, 0)
+scale = Vector2(1.0000002, 1.0000001)
+texture = ExtResource("6_jlwm5")
+
+[node name="StonyWall8" type="Sprite2D" parent="StonyWall1" unique_id=1651608658]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_5kgce")
+position = Vector2(1022.0458, -452.5326)
+scale = Vector2(1.0000004, 1.0000002)
+texture = ExtResource("6_jlwm5")
+
+[node name="StonyWall9" type="Sprite2D" parent="StonyWall1" unique_id=1010163071]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_5kgce")
+position = Vector2(1024.9774, -958.73096)
+scale = Vector2(1.0000004, 1.0000002)
+texture = ExtResource("6_jlwm5")
+
+[node name="StonyWall10" type="Sprite2D" parent="StonyWall1" unique_id=387733807]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_5kgce")
+position = Vector2(1532.0919, 0)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("6_jlwm5")
+
+[node name="StonyWall11" type="Sprite2D" parent="StonyWall1" unique_id=2111866934]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_5kgce")
+position = Vector2(1534.046, -448.1814)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("6_jlwm5")
+
+[node name="StonyWall12" type="Sprite2D" parent="StonyWall1" unique_id=1861076041]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_5kgce")
+position = Vector2(1536.9773, -958.73083)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("6_jlwm5")
+
+[node name="LoadingLeft" type="Area2D" parent="." unique_id=804210226]
+position = Vector2(-104, 419)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("10_ayw61")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoadingLeft" unique_id=1187937270]
+rotation = 1.5715332
+scale = Vector2(2492.2454, -274.64932)
+shape = SubResource("RectangleShape2D_jlwm5")
+
+[node name="LoadingRight" type="Area2D" parent="." unique_id=1457931741]
+position = Vector2(1803, 412)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("11_btutt")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoadingRight" unique_id=875323352]
+rotation = 1.5715332
+scale = Vector2(2492.2454, -274.64932)
+shape = SubResource("RectangleShape2D_jlwm5")
+
+[connection signal="tree_exited" from="RightWall" to="LeftWall" method="_on_right_wall_tree_exited"]
+[connection signal="timeout" from="RightWall/Timer" to="RightWall" method="_on_timer_timeout"]
+[connection signal="timeout" from="LeftWall/Timer" to="LeftWall" method="_on_timer_timeout"]
+[connection signal="tree_exited" from="boss1 - Frog" to="RightWall" method="boss_death"]
+[connection signal="timeout" from="boss1 - Frog/MovementTimer" to="boss1 - Frog" method="_on_timer_timeout"]
+[connection signal="timeout" from="boss1 - Frog/LayerTimer" to="boss1 - Frog" method="_reset_layer_timeout"]

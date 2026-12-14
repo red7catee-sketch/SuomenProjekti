@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c7t38mcpri1bp"]
+
+[ext_resource type="Script" uid="uid://dv5u3oqqu2y2" path="res://health.gd" id="1_k5de2"]
+[ext_resource type="Texture2D" uid="uid://blk6rp1wcf0gd" path="res://Assets/SPRITE_PORTRAIT.png" id="2_efote"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7htlb"]
+font_size = 80
+
+[node name="HUD" type="Label" unique_id=345422227]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Health" type="Label" parent="." unique_id=649278892]
+z_index = 90
+layout_mode = 0
+offset_left = 400.0
+offset_right = 700.0
+offset_bottom = 110.0
+label_settings = SubResource("LabelSettings_7htlb")
+script = ExtResource("1_k5de2")
+
+[node name="SpritePortrait" type="Sprite2D" parent="." unique_id=435278869]
+position = Vector2(104, 92)
+scale = Vector2(6.3145156, 6.357141)
+texture = ExtResource("2_efote")

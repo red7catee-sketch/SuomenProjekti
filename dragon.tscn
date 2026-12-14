@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://jnelakfhd3hh"]
+
+[ext_resource type="Texture2D" uid="uid://1xfgngplbpms" path="res://Assets/Green Dragon/spr_monster_reg_strip4.png" id="1_ixu8j"]
+[ext_resource type="Script" uid="uid://cv48a2v41ru5" path="res://dragon.gd" id="1_n6spy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6spy"]
+atlas = ExtResource("1_ixu8j")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxdfn"]
+atlas = ExtResource("1_ixu8j")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhjy6"]
+atlas = ExtResource("1_ixu8j")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpji6"]
+atlas = ExtResource("1_ixu8j")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7htlb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6spy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxdfn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lhjy6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpji6")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7htlb"]
+size = Vector2(233.5, 157)
+
+[node name="dragon" type="RigidBody2D" unique_id=217012164 groups=["dragon", "enemy"]]
+collision_layer = 257
+collision_mask = 257
+gravity_scale = 0.5
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 10
+script = ExtResource("1_n6spy")
+health = 30
+damage = 15
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=299742259]
+scale = Vector2(4.0703115, 3.0703125)
+sprite_frames = SubResource("SpriteFrames_7htlb")
+animation = &"walk"
+
+[node name="LayersTimer" type="Timer" parent="." unique_id=1185818866]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1249823825]
+position = Vector2(-4, 5)
+shape = SubResource("RectangleShape2D_7htlb")
+
+[node name="AvoidLock" type="Timer" parent="." unique_id=122097977]
+wait_time = 2.4499999999999997
+autostart = true
+
+[connection signal="timeout" from="LayersTimer" to="." method="_reset_layer_timeout"]
+[connection signal="timeout" from="AvoidLock" to="." method="_on_avoid_lock_timeout"]

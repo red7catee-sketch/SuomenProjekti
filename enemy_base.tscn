@@ -3,5 +3,9 @@
 [ext_resource type="Script" uid="uid://bd15kwssnudri" path="res://enemy_base.gd" id="1_8nqel"]
 
 [node name="Enemy_base" type="RigidBody2D" unique_id=802059386 groups=["enemy"]]
+collision_layer = 9
+collision_mask = 9
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("1_8nqel")
 metadata/_edit_group_ = true
