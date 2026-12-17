@@ -25,11 +25,11 @@ https://lygame.itch.io/horned-beast
 
 https://lizcheong.itch.io/waddling-dragon-sprite
 
-https://opengameart.org/content/platformer-baddies prob
+https://opengameart.org/content/platformer-baddies 
 
 https://opengameart.org/content/chibi-monsters-set-01
 
-https://opengameart.org/content/hell-hound-character  ??
+https://opengameart.org/content/hell-hound-character 
 
 https://opengameart.org/content/cute-monster-sprite-sheet
 
