@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://by30uhqc01x2m"]
 
 [ext_resource type="Script" uid="uid://b68spofvla8fx" path="res://restart.gd" id="1_my301"]
+[ext_resource type="Script" uid="uid://dcaos1deit41s" path="res://thanks.gd" id="2_abjgy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7htlb"]
 font_size = 80
@@ -46,5 +47,6 @@ text = "Thanks for playing!"
 label_settings = SubResource("LabelSettings_7htlb")
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("2_abjgy")
 
 [connection signal="pressed" from="Restart" to="Restart" method="_on_pressed"]

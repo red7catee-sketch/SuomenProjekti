@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cmdybnfwplwvq" path="res://player_spawn_point.tscn" id="4_edtxj"]
 [ext_resource type="Script" uid="uid://bq8o8aw4m4etv" path="res://dragon_spawner.gd" id="5_edtxj"]
 [ext_resource type="PackedScene" uid="uid://jnelakfhd3hh" path="res://dragon.tscn" id="6_83gop"]
+[ext_resource type="Script" uid="uid://bmtj5byd88gjv" path="res://wallOfDragons.gd" id="6_kryhd"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_83gop"]
 
@@ -167,6 +168,7 @@ offset_right = 1498.0
 offset_bottom = 180.0
 text = "We're the wall of dragons!"
 label_settings = SubResource("LabelSettings_7htlb")
+script = ExtResource("6_kryhd")
 
 [node name="RightWall" type="StaticBody2D" parent="." unique_id=85903691 groups=["lava"]]
 modulate = Color(0.88431424, 3.0563026e-06, 1.8289685e-06, 1)

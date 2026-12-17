@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://cmdybnfwplwvq" path="res://player_spawn_point.tscn" id="3_10ia8"]
 [ext_resource type="Shader" uid="uid://bdufensfu8w1p" path="res://room__1_1.gdshader" id="4_bnu7n"]
 [ext_resource type="Texture2D" uid="uid://b1jsn6ry8rnc1" path="res://Assets/Walls/Stony Wall4.png" id="5_l5di8"]
+[ext_resource type="Script" uid="uid://bdtvhjaf331va" path="res://instructions1.gd" id="6_l5di8"]
+[ext_resource type="Script" uid="uid://cyrjmcdnt1667" path="res://story.gd" id="7_3gsno"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ofaoi"]
 
@@ -24,6 +26,9 @@ shader = ExtResource("4_bnu7n")
 
 [sub_resource type="LabelSettings" id="LabelSettings_bnu7n"]
 font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_7htlb"]
+font_size = 50
 
 [node name="Starting Room" type="Node2D" unique_id=1138643000]
 
@@ -169,3 +174,14 @@ D - right
 return/enter - attack
 "
 label_settings = SubResource("LabelSettings_bnu7n")
+script = ExtResource("6_l5di8")
+
+[node name="Story" type="Label" parent="." unique_id=352597430]
+offset_left = 391.0
+offset_top = 112.0
+offset_right = 703.0
+offset_bottom = 289.0
+text = "<-- story
+game -->"
+label_settings = SubResource("LabelSettings_7htlb")
+script = ExtResource("7_3gsno")

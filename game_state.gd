@@ -15,17 +15,20 @@ signal editPlayerHealth
 func _ready():
 	GameStart = false
 	GameState.editPlayerHealth.connect(HUD.get_child(-2).update)
-	
-	get_parent().get_child(-2).get_child(-1).hide()
+	get_parent().get_child(-2).hide()
+	#.get_child(-1)
 	
 func changeScene():
+	if(language == ""):
+		language = "english"
 	changePlayerHealth("", 0)
-
 
 func _process(delta):
 	if(dead == true and onDeathScreen == false):
+		get_parent().get_child(-2).hide()
 		get_tree().change_scene_to_file("res://death_screen.tscn")
 		onDeathScreen = true
+		
 
 func restart(complete: bool):
 	if(complete == false):
@@ -37,6 +40,7 @@ func restart(complete: bool):
 		onDeathScreen = false
 		changePlayerHealth("add", 100)
 		clearedBoss1 = false
+	get_parent().get_child(-1).show()
 
 
 func changePlayerHealth(operation: String, num: int):

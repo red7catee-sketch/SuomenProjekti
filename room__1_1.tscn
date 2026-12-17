@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://rsvr1qjqrjo5" path="res://right1_1.gd" id="3_13o3b"]
 [ext_resource type="Script" uid="uid://cqvtwsxvq8aoq" path="res://left_1_1.gd" id="4_0b6rc"]
 [ext_resource type="Texture2D" uid="uid://b1jsn6ry8rnc1" path="res://Assets/Walls/Stony Wall4.png" id="5_7quim"]
+[ext_resource type="Script" uid="uid://dut4jmo01gdx1" path="res://instructions_2.gd" id="6_aqo42"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ofaoi"]
 
@@ -215,3 +216,4 @@ offset_right = 457.0
 offset_bottom = 327.0
 text = "S - go through platforms"
 label_settings = SubResource("LabelSettings_7htlb")
+script = ExtResource("6_aqo42")

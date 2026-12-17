@@ -32,7 +32,6 @@ text = "Start"
 script = ExtResource("1_w8rx1")
 
 [node name="English" type="Button" parent="." unique_id=138126118]
-visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -46,7 +45,6 @@ text = "English"
 script = ExtResource("2_gxmh3")
 
 [node name="suomi" type="Button" parent="." unique_id=587381667]
-visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0

@@ -1,0 +1,232 @@
+[gd_scene format=3 uid="uid://byvsh3uo50f01"]
+
+[ext_resource type="PackedScene" uid="uid://cmdybnfwplwvq" path="res://player_spawn_point.tscn" id="1_55dq6"]
+[ext_resource type="Texture2D" uid="uid://b1jsn6ry8rnc1" path="res://Assets/Walls/Stony Wall4.png" id="2_wqxm5"]
+[ext_resource type="Script" uid="uid://dtfcr1u6o2wlb" path="res://right_1__5.gd" id="3_q5ls1"]
+[ext_resource type="Script" uid="uid://ba40evyov40ma" path="res://left_1__5.gd" id="4_f74hn"]
+[ext_resource type="Texture2D" uid="uid://bv6f5i5kfr5cy" path="res://Assets/Soldier/Soldier/Soldier_Idle.png" id="5_dycea"]
+[ext_resource type="Script" uid="uid://c5slyblkapbms" path="res://NPC1Animation.gd" id="6_cjaus"]
+[ext_resource type="Script" uid="uid://bppqhgkbnuoy8" path="res://story_5.gd" id="7_3kcsd"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mbn2d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mditt"]
+size = Vector2(0.70699304, 0.27307507)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_v3lap"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_igbfs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1yst0"]
+size = Vector2(102, 1049)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i5m6f"]
+size = Vector2(102, 1049)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wv215"]
+atlas = ExtResource("5_dycea")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dn3x"]
+atlas = ExtResource("5_dycea")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jw0si"]
+atlas = ExtResource("5_dycea")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8l7t"]
+atlas = ExtResource("5_dycea")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8o5f"]
+atlas = ExtResource("5_dycea")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enbl4"]
+atlas = ExtResource("5_dycea")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l2nwc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wv215")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dn3x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jw0si")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8l7t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8o5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enbl4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rsnic"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4t83y"]
+font_size = 30
+
+[node name="room1_-5" type="Node2D" unique_id=1972305108]
+
+[node name="player_spawn_point" parent="." unique_id=874319748 instance=ExtResource("1_55dq6")]
+position = Vector2(1265, 756)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=2086444121 groups=["ice"]]
+position = Vector2(766, 977.00006)
+scale = Vector2(2492.245, -274.64932)
+physics_material_override = SubResource("PhysicsMaterial_mbn2d")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=131277353]
+position = Vector2(0.032099545, 0.36592197)
+shape = SubResource("RectangleShape2D_mditt")
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=2136510395]
+texture = SubResource("CanvasTexture_v3lap")
+
+[node name="StonyWall1" type="Sprite2D" parent="." unique_id=1968216124]
+show_behind_parent = true
+z_index = -100
+material = SubResource("ShaderMaterial_igbfs")
+position = Vector2(113.99997, 742)
+scale = Vector2(1.0234375, 0.6894531)
+texture = ExtResource("2_wqxm5")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="StonyWall2" type="Sprite2D" parent="StonyWall1" unique_id=944649218]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_igbfs")
+position = Vector2(3.908432, -449.63116)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("2_wqxm5")
+
+[node name="StonyWall3" type="Sprite2D" parent="StonyWall1" unique_id=1963855454]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_igbfs")
+position = Vector2(3.9084072, -960.1814)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("2_wqxm5")
+
+[node name="StonyWall4" type="Sprite2D" parent="StonyWall1" unique_id=1504609552]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_igbfs")
+position = Vector2(510.0459, 0)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("2_wqxm5")
+
+[node name="StonyWall5" type="Sprite2D" parent="StonyWall1" unique_id=932874390]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_igbfs")
+position = Vector2(514.9313, -451.0824)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("2_wqxm5")
+
+[node name="StonyWall6" type="Sprite2D" parent="StonyWall1" unique_id=724200106]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_igbfs")
+position = Vector2(514.9314, -958.73096)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("2_wqxm5")
+
+[node name="StonyWall7" type="Sprite2D" parent="StonyWall1" unique_id=455473484]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_igbfs")
+position = Vector2(1020.0918, 0)
+scale = Vector2(1.0000002, 1.0000001)
+texture = ExtResource("2_wqxm5")
+
+[node name="StonyWall8" type="Sprite2D" parent="StonyWall1" unique_id=349201820]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_igbfs")
+position = Vector2(1022.0458, -452.5326)
+scale = Vector2(1.0000004, 1.0000002)
+texture = ExtResource("2_wqxm5")
+
+[node name="StonyWall9" type="Sprite2D" parent="StonyWall1" unique_id=1758868914]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_igbfs")
+position = Vector2(1024.9774, -958.73096)
+scale = Vector2(1.0000004, 1.0000002)
+texture = ExtResource("2_wqxm5")
+
+[node name="StonyWall10" type="Sprite2D" parent="StonyWall1" unique_id=383674925]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_igbfs")
+position = Vector2(1532.0919, 0)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("2_wqxm5")
+
+[node name="StonyWall11" type="Sprite2D" parent="StonyWall1" unique_id=1091421954]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_igbfs")
+position = Vector2(1534.046, -448.1814)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("2_wqxm5")
+
+[node name="StonyWall12" type="Sprite2D" parent="StonyWall1" unique_id=1213359146]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_igbfs")
+position = Vector2(1536.9773, -958.73083)
+scale = Vector2(1.0000002, 1.0000002)
+texture = ExtResource("2_wqxm5")
+
+[node name="right1_-5" type="Area2D" parent="." unique_id=86222293]
+position = Vector2(1653, 502)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_q5ls1")
+metadata/_edit_group_ = true
+
+[node name="CollisionShapeRight" type="CollisionShape2D" parent="right1_-5" unique_id=180503561]
+shape = SubResource("RectangleShape2D_1yst0")
+
+[node name="left1_-5" type="Area2D" parent="." unique_id=177207768]
+position = Vector2(7, 484)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("4_f74hn")
+metadata/_edit_group_ = true
+
+[node name="CollisionShapeRight" type="CollisionShape2D" parent="left1_-5" unique_id=1477034516]
+shape = SubResource("RectangleShape2D_i5m6f")
+
+[node name="NPC1" type="RigidBody2D" parent="." unique_id=1661722339]
+position = Vector2(711, 779)
+mass = 1000.0
+gravity_scale = 8.0
+lock_rotation = true
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC1" unique_id=1134977956]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_l2nwc")
+animation = &"idle"
+script = ExtResource("6_cjaus")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC1" unique_id=1408065626]
+position = Vector2(1, -7)
+shape = SubResource("CircleShape2D_rsnic")
+
+[node name="story5" type="Label" parent="." unique_id=1728098044]
+offset_left = 183.0
+offset_top = 148.0
+offset_right = 1491.0
+offset_bottom = 560.0
+text = "But this game isn't really an exploration game because I didn't have time to expand it."
+label_settings = SubResource("LabelSettings_4t83y")
+script = ExtResource("7_3kcsd")
+metadata/_edit_group_ = true
