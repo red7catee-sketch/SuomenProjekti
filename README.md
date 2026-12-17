@@ -17,11 +17,11 @@ https://lucky-loops.itch.io/character-satyr
 
 https://makowcy.itch.io/lightning-vfx
 
-https://admurin.itch.io/bosses-badger    ehka???
+https://admurin.itch.io/bosses-badger 
 
 https://the-pixel-game.itch.io/skeleton-evolution-pixel-art-enemies
 
-https://lygame.itch.io/horned-beast     peut-etre?????
+https://lygame.itch.io/horned-beast   
 
 https://lizcheong.itch.io/waddling-dragon-sprite
 
